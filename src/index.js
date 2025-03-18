@@ -5,6 +5,7 @@ import App from './App';
 import Ad_hoc_summary from './Ad_hoc_summary';
 import Events_summary from './Events_summary';
 import Create_event from './Create_event';
+import Ballots from './Ballots';
 import Conversational_qna from './Conversational_qna';
 import Court_checkins from './Court_checkins';
 import reportWebVitals from './reportWebVitals';
@@ -20,6 +21,7 @@ root.render(
         <Route path="/Create_event" element={<Create_event />} />
         <Route path="/Conversational_qna" element={<Conversational_qna />} />
         <Route path="/Court_checkins" element={<Court_checkins />} />
+        <Route path="/Ballots" element={<Ballots />} />
         <Route path="/" element={<App />} />
       </Routes>
     </Router>

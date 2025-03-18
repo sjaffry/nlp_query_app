@@ -15,6 +15,7 @@ Events_summary-Test.js
 Events_summary-Prod.js
 Create_event-Test.js
 Create_event-Prod.js
+Infrastructure/APIGateway
 
 # production
 /build

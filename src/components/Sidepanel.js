@@ -63,12 +63,6 @@ const Sidepanel = ({ business_name, isOpen, toggleSidebar }) => {
               Court Check-ins
             </Link>
           </ListItem>
-          <ListItem sx={{ mb: 2 }}>
-            <ListItemIcon><HowToVoteIcon sx={{ color: 'white' }}/></ListItemIcon>
-            <Link to="/Ballots" style={{ color: 'white', textDecoration: 'none' }}>
-              Voting
-            </Link>
-          </ListItem>
         </List>
       </div>
       <div>

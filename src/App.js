@@ -47,7 +47,7 @@ const App = ({ signOut, user }) => {
   useEffect(() => {
     const fetchInitialData = async () => {
       try {
-        const res = await axios.get('https://xd65osve7l.execute-api.us-west-2.amazonaws.com/Prod', {
+        const res = await axios.get('https://98b0lvoylk.execute-api.us-west-2.amazonaws.com/Prod', {
           params: {
             get_events: 'False',
             keep_warm: 'false'
@@ -86,7 +86,7 @@ const App = ({ signOut, user }) => {
 
   }  
 
-// Call LLM Summary API
+// Call LLM Summary API and get embedded QuickSight dashboard
   const handleTileClick = async (index, asAtDate) => {
     setSummaryLoading(true);
     setSummary(null);
@@ -96,7 +96,7 @@ const App = ({ signOut, user }) => {
     setReviewCount(null);
 
     // Call LLM Summary API
-    const url1 = 'https://foy4lujjik.execute-api.us-west-2.amazonaws.com/Prod';
+    const url1 = 'https://w6puj8akse.execute-api.us-west-2.amazonaws.com/Prod';
 
     axios.get(url1, {
       params: {
@@ -123,7 +123,7 @@ const App = ({ signOut, user }) => {
       alert('Session expired! Please refresh the page and try again.');
     });
 
-  };
+  }
 
   return (
     <ThemeProvider theme={theme}>

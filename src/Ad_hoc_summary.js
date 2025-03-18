@@ -64,7 +64,7 @@ const Ad_hoc_summary = ({ signOut, user }) => {
     setRecommendations(null);
 
     // Call LLM Summary API
-    const url1 = 'https://gcgvfmgyl7.execute-api.us-west-2.amazonaws.com/Prod';
+    const url1 = 'https://e8ukq3jsxb.execute-api.us-west-2.amazonaws.com/Prod';
 
     axios.get(url1, {
       params: {
@@ -95,14 +95,14 @@ const handleFileUpload = async (event) => {
   const fileType = file.type;
   const fileName = file.name;
   //PROD URL
-  const url = "https://gq1wvizjv4.execute-api.us-west-2.amazonaws.com/Prod?"
+  const url = "https://r3nur8b58i.execute-api.us-west-2.amazonaws.com/Prod?"
   const signUrl = url.concat("business_name="+business_name+"&file_name="+fileName+"&upload_dir=document");
-  const presign_api_options = {
+  const options = {
     headers: {
       Authorization: user.signInUserSession.idToken.jwtToken
     }
   }
-  axios.get(signUrl, presign_api_options)
+  axios.get(signUrl, options)
   .then(response => {
     var signedRequest = response.data.uploadURL;
     var options = {
