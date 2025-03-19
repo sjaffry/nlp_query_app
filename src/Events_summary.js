@@ -53,7 +53,7 @@ const Events_summary = ({ signOut, user }) => {
   useEffect(() => {
     const fetchInitialData = async () => {
       try {
-        const res = await axios.get('https://98b0lvoylk.execute-api.us-west-2.amazonaws.com/Prod', {
+        const res = await axios.get('https://xd65osve7l.execute-api.us-west-2.amazonaws.com/Prod', {
           params: {
             get_events: 'True',
             keep_warm: 'false'
@@ -101,10 +101,10 @@ const handleTileClick1 = async (index, eventName) => {
   setPageLoading(true);
 
   try {
-    const res = await axios.get('https://cd2axx5t6d.execute-api.us-west-2.amazonaws.com/Prod', {
+    const res = await axios.get('https://u1z1f2m7z4.execute-api.us-west-2.amazonaws.com/Prod', {
       params: {
         event_name: eventName,
-        keep_warm: "false"
+        keep_warm: 'false'
       },  
       headers: {
           Authorization: jwtToken
@@ -129,7 +129,7 @@ const handleTileClick1 = async (index, eventName) => {
     setReviewDate(asAtDate);
 
     // Call LLM Summary API
-    const url1 = 'https://w6puj8akse.execute-api.us-west-2.amazonaws.com/Prod';
+    const url1 = 'https://foy4lujjik.execute-api.us-west-2.amazonaws.com/Prod';
 
     axios.get(url1, {
       params: {
@@ -191,7 +191,7 @@ const handleTileClick1 = async (index, eventName) => {
           {errorMsg && (
           <p style={{ color: 'red' }}>{errorMsg}</p>
           )}
-          <Typography variant="h5" gutterBottom>Analyze feedback on events</Typography>
+          <Typography variant="h5" gutterBottom>Analyze event feedback</Typography>
           {pageLoading && <CircularProgress color="inherit"/>}
           {externalData && (
           <Box sx={{ display: 'flex', flexWrap: 'wrap', mb: 6 }}>

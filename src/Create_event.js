@@ -54,7 +54,7 @@ const Create_event = ({ signOut, user }) => {
     setPageLoading(true);
     const fetchEvents = async () => {
       try {
-        const res = await axios.get('https://x2y5l3x4x4.execute-api.us-west-2.amazonaws.com/Prod', {         
+        const res = await axios.get('https://ozzxo9l5r1.execute-api.us-west-2.amazonaws.com/Prod', {         
           headers: {
             Authorization: jwtToken
           },
@@ -77,7 +77,7 @@ const Create_event = ({ signOut, user }) => {
   const saveEventToBackend = async (event) => {
     console.log("Saving event to backend:", event.friendly_name);
     try {
-      const res = await axios.put('https://x2y5l3x4x4.execute-api.us-west-2.amazonaws.com/Prod', 
+      const res = await axios.put('https://ozzxo9l5r1.execute-api.us-west-2.amazonaws.com/Prod', 
       {
         event_name: event.friendly_name,
         active: event.active,
@@ -139,7 +139,7 @@ const handleDeleteEvent = (eventName) => {
 const deleteEventFromBackend = async (eventName) => {
   console.log("Deleting event from backend:", eventName);
   try {
-    const res = await axios.delete('https://x2y5l3x4x4.execute-api.us-west-2.amazonaws.com/Prod', {
+    const res = await axios.delete('https://ozzxo9l5r1.execute-api.us-west-2.amazonaws.com/Prod', {
       headers: {
         Authorization: jwtToken
       },

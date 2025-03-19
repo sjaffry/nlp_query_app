@@ -53,7 +53,7 @@ const Court_checkins = ({ signOut, user }) => {
     const getAllCheckins = async () => {
       setCheckinsLoading(true);
 
-      const url1 = 'https://m1ex7btiu9.execute-api.us-west-2.amazonaws.com/Prod';
+      const url1 = 'https://hdv5dh94pi.execute-api.us-west-2.amazonaws.com/Prod';
 
       axios.get(url1, {
         params: {
