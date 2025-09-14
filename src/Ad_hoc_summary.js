@@ -33,7 +33,7 @@ const Ad_hoc_summary = ({ signOut, user }) => {
   const [showSpinner, setShowSpinner] = useState(false);
   const [showFilename, setShowFilename] = useState(false);
   const [isSidebarOpen, setIsSidebarOpen] = useState(false);
-  const business_name = user.signInUserSession.idToken.payload['cognito:groups']
+  const business_name = user.signInUserSession.idToken.payload['cognito:groups']?.filter(group => group !== 'tennis-admin');
   const theme = useTheme();
   const isMobile = useMediaQuery(theme.breakpoints.down('sm')); 
 
