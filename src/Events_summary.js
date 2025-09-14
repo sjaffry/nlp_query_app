@@ -38,7 +38,7 @@ const Events_summary = ({ signOut, user }) => {
   const [eventName, setEventName] = useState(null);
   const [reviewCount, setReviewCount] = useState(null);
   const [isSidebarOpen, setIsSidebarOpen] = useState(false);
-  const business_name = user.signInUserSession.idToken.payload['cognito:groups']
+  const business_name = user.signInUserSession.idToken.payload['cognito:groups']?.filter(group => group !== 'tennis-admin');
   const jwtToken = user.signInUserSession.idToken.jwtToken;
   const theme = useTheme();
   const isMobile = useMediaQuery(theme.breakpoints.down('sm')); 

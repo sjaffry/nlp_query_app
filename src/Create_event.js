@@ -30,7 +30,7 @@ Amplify.configure(awsExports);
 
 const Create_event = ({ signOut, user }) => {
   const [isSidebarOpen, setIsSidebarOpen] = useState(false);
-  const business_name = user.signInUserSession.idToken.payload['cognito:groups']
+  const business_name = user.signInUserSession.idToken.payload['cognito:groups']?.filter(group => group !== 'tennis-admin');
   const jwtToken = user.signInUserSession.idToken.jwtToken;
   const theme = useTheme();
   const eventSummaryPage = `/Events_summary`;
