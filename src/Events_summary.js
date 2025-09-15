@@ -246,11 +246,11 @@ const handleTileClick1 = async (index, eventName) => {
                 position: 'absolute', 
                 top: 16, 
                 right: 120, 
-                background: 'linear-gradient(135deg, #f093fb 0%, #f5576c 100%)',
+                background: 'linear-gradient(135deg, #2c3e50 0%, #3498db 100%)',
                 borderRadius: '12px',
                 zIndex: 1000,
                 '&:hover': {
-                  background: 'linear-gradient(135deg, #e056fd 0%, #f64f59 100%)',
+                  background: 'linear-gradient(135deg, #34495e 0%, #2980b9 100%)',
                   transform: 'translateY(-2px)',
                 }
               }}
@@ -431,33 +431,33 @@ const handleTileClick1 = async (index, eventName) => {
                         <Button
                             key={index}
                             variant={selectedTile2 === index ? "contained" : "outlined"}
-                            sx={{
-                                width: isMobile ? '100%' : 'calc(33.333% - 16px)',
-                                minWidth: '200px',
-                                p: 1.5,
-                                borderRadius: '16px',
-                                background: selectedTile2 === index 
-                                  ? 'linear-gradient(135deg, #f093fb 0%, #f5576c 100%)' 
-                                  : 'rgba(255, 255, 255, 0.9)',
-                                color: selectedTile2 === index ? 'white' : '#2d3748',
-                                border: selectedTile2 === index 
-                                  ? 'none' 
-                                  : '2px solid rgba(240, 147, 251, 0.2)',
-                                fontSize: '1.1rem',
-                                fontWeight: 600,
-                                boxShadow: selectedTile2 === index 
-                                  ? '0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05)'
-                                  : '0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06)',
-                                transition: 'all 0.3s ease',
-                                textTransform: 'none',
-                                '&:hover': {
-                                    transform: 'translateY(-4px)',
-                                    boxShadow: '0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04)',
-                                    background: selectedTile2 === index 
-                                      ? 'linear-gradient(135deg, #e056fd 0%, #f64f59 100%)'
-                                      : 'rgba(255, 255, 255, 1)',
-                                },
-                            }}
+                          sx={{
+                              minWidth: '200px',
+                              width: 'max-content',
+                              p: 1.5,
+                              borderRadius: '16px',
+                              background: selectedTile2 === index 
+                                ? 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)' 
+                                : 'rgba(255, 255, 255, 0.9)',
+                              color: selectedTile2 === index ? 'white' : '#2d3748',
+                              border: selectedTile2 === index 
+                                ? 'none' 
+                                : '2px solid rgba(102, 126, 234, 0.2)',
+                              fontSize: '1.1rem',
+                              fontWeight: 600,
+                              boxShadow: selectedTile2 === index 
+                                ? '0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05)'
+                                : '0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06)',
+                              transition: 'all 0.3s ease',
+                              textTransform: 'none',
+                              '&:hover': {
+                                  transform: 'translateY(-4px)',
+                                  boxShadow: '0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04)',
+                                  background: selectedTile2 === index 
+                                    ? 'linear-gradient(135deg, #5a67d8 0%, #6b46c1 100%)'
+                                    : 'rgba(255, 255, 255, 1)',
+                              },
+                          }}
                             onClick={() => handleTileClick2(index, subfolder)}
                         >
                             {formattedDate}

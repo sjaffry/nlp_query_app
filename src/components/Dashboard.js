@@ -87,6 +87,9 @@ const Dashboard = ({
               border: '1px solid rgba(255, 255, 255, 0.2)',
               boxShadow: '0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04)',
               transition: 'all 0.3s ease',
+              height: '500px',
+              display: 'flex',
+              flexDirection: 'column',
               '&:hover': {
                 transform: 'translateY(-4px)',
                 boxShadow: '0 25px 30px -5px rgba(0, 0, 0, 0.15), 0 15px 15px -5px rgba(0, 0, 0, 0.06)',
@@ -134,13 +137,15 @@ const Dashboard = ({
                   },
                   fontSize: '1rem',
                   lineHeight: 1.6,
+                  height: '100%',
                 }
               }}
-              rows={isMobile ? 6 : 12} 
+              maxRows={12}
               fullWidth 
               value={summary || ''}
               placeholder="Analysis summary will appear here..."
               sx={{
+                flex: 1,
                 '& .MuiInputBase-input': {
                   color: '#2d3748',
                   fontFamily: '"Inter", sans-serif',
@@ -160,6 +165,9 @@ const Dashboard = ({
               border: '1px solid rgba(255, 255, 255, 0.2)',
               boxShadow: '0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04)',
               transition: 'all 0.3s ease',
+              height: '500px',
+              display: 'flex',
+              flexDirection: 'column',
               '&:hover': {
                 transform: 'translateY(-4px)',
                 boxShadow: '0 25px 30px -5px rgba(0, 0, 0, 0.15), 0 15px 15px -5px rgba(0, 0, 0, 0.06)',
@@ -206,14 +214,16 @@ const Dashboard = ({
                     border: 'none',
                   },
                   fontSize: '1rem',
-                  lineHeight: 1.6,
+                  lineHeight: 1.8,
+                  height: '100%',
                 }
               }}
-              rows={isMobile ? 6 : 12} 
+              maxRows={12}
               fullWidth 
               value={recommendations || ''}
               placeholder="Recommendations will appear here..."
               sx={{
+                flex: 1,
                 '& .MuiInputBase-input': {
                   color: '#2d3748',
                   fontFamily: '"Inter", sans-serif',
@@ -240,7 +250,7 @@ const Dashboard = ({
             p: 3,
             borderRadius: '16px',
             background: summary 
-              ? 'linear-gradient(135deg, #4facfe 0%, #00f2fe 100%)' 
+              ? 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)' 
               : 'rgba(255, 255, 255, 0.7)',
             color: summary ? 'white' : '#718096',
             fontSize: '1rem',
@@ -252,7 +262,7 @@ const Dashboard = ({
             '&:hover': {
               transform: summary ? 'translateY(-2px)' : 'none',
               background: summary 
-                ? 'linear-gradient(135deg, #3498db 0%, #2ecc71 100%)'
+                ? 'linear-gradient(135deg, #5a67d8 0%, #6b46c1 100%)'
                 : 'rgba(255, 255, 255, 0.7)',
               boxShadow: summary 
                 ? '0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04)'

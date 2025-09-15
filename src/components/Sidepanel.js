@@ -42,7 +42,7 @@ const Sidepanel = ({ business_name, isOpen, toggleSidebar }) => {
           variant="h4" 
           gutterBottom 
           sx={{
-            background: 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)',
+            background: 'linear-gradient(135deg, #667eea 0%, #f5f2f8ff 100%)',
             backgroundClip: 'text',
             WebkitBackgroundClip: 'text',
             WebkitTextFillColor: 'transparent',

@@ -265,24 +265,24 @@ return (
   <ThemeProvider theme={theme}>
     <Box sx={{ 
       display: 'flex', 
-      background: 'linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%)', 
+      background: 'linear-gradient(135deg, #667eea 0%, #764ba2 50%, #4facfe 100%)', 
       minHeight: '100vh',
       position: 'relative',
     }}>
       <Button
         variant="contained"
-        sx={{ 
-          position: 'absolute', 
-          top: 16, 
-          right: 120, 
-          background: 'linear-gradient(135deg, #f093fb 0%, #f5576c 100%)',
-          borderRadius: '12px',
-          zIndex: 1000,
-          '&:hover': {
-            background: 'linear-gradient(135deg, #e056fd 0%, #f64f59 100%)',
-            transform: 'translateY(-2px)',
-          }
-        }}
+          sx={{ 
+            position: 'absolute', 
+            top: 16, 
+            right: 120, 
+            background: 'linear-gradient(135deg, #2c3e50 0%, #3498db 100%)',
+            borderRadius: '12px',
+            zIndex: 1000,
+            '&:hover': {
+              background: 'linear-gradient(135deg, #34495e 0%, #2980b9 100%)',
+              transform: 'translateY(-2px)',
+            }
+          }}
         onClick={eventSummary}
       >
         Back to Events
@@ -310,7 +310,7 @@ return (
         width: '80%', 
         p: 3, 
         overflow: 'auto',
-        background: 'rgba(255, 255, 255, 0.1)',
+        background: 'linear-gradient(135deg, rgba(255, 255, 255, 0.9) 0%, rgba(255, 255, 255, 0.7) 100%)',
         backdropFilter: 'blur(10px)',
         borderRadius: '24px',
         margin: 2,
