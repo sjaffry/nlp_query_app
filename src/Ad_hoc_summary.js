@@ -269,10 +269,12 @@ const handleFileUpload = async (event) => {
               position: 'absolute', 
               top: 16, 
               right: 16, 
+              background: 'linear-gradient(135deg, #2c3e50 0%, #3498db 100%)',
+              borderRadius: '12px',
               zIndex: 1000,
-              background: 'linear-gradient(135deg, #ff6b6b 0%, #ee5a24 100%)',
               '&:hover': {
-                background: 'linear-gradient(135deg, #e55555 0%, #d63031 100%)',
+                background: 'linear-gradient(135deg, #34495e 0%, #2980b9 100%)',
+                transform: 'translateY(-2px)',
               }
             }} 
             onClick={signOut}
@@ -434,3 +436,4 @@ const handleFileUpload = async (event) => {
 }
 
 export default withAuthenticator(Ad_hoc_summary);
+
