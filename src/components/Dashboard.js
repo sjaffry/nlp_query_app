@@ -1,5 +1,4 @@
 import React, { useState } from 'react';
-import { ThemeProvider } from '@mui/material/styles';
 import { Box, Button, Typography, Paper, TextField, CircularProgress, Grid, useMediaQuery, useTheme } from '@mui/material';
 import { useNavigate } from "react-router-dom";
 
@@ -25,7 +24,7 @@ const Dashboard = ({
     var file_prefix = 'transcribe-output/FTSC/';
     var reviewsFileName = 'original-reviews-';
 
-    if (eventName == '') {
+    if (eventName === '') {
        file_prefix += reviewDate+'/combinedreviews.txt';
        reviewsFileName += reviewDate+'.csv'
      } else {
@@ -76,70 +75,238 @@ const Dashboard = ({
 
   return (
     <Box>
-      <Grid container spacing={isMobile ? 1 : 3} mb={6}>
+      <Grid container spacing={isMobile ? 2 : 4} mb={6}>
         <Grid item xs={12} md={6}>
-          <Paper sx={{ p: 2, borderColor: 'black', border: 0.3 }}>
-            <Typography variant="h5" gutterBottom>Summary of {reviewCount} comments</Typography>
-            {summaryLoading && <CircularProgress color="inherit"/>}
+          <Paper 
+            elevation={0}
+            sx={{ 
+              p: 4, 
+              borderRadius: '20px',
+              background: 'linear-gradient(135deg, rgba(255, 255, 255, 0.9) 0%, rgba(255, 255, 255, 0.7) 100%)',
+              backdropFilter: 'blur(10px)',
+              border: '1px solid rgba(255, 255, 255, 0.2)',
+              boxShadow: '0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04)',
+              transition: 'all 0.3s ease',
+              '&:hover': {
+                transform: 'translateY(-4px)',
+                boxShadow: '0 25px 30px -5px rgba(0, 0, 0, 0.15), 0 15px 15px -5px rgba(0, 0, 0, 0.06)',
+              }
+            }}
+          >
+            <Typography 
+              variant="h5" 
+              gutterBottom 
+              sx={{
+                background: 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)',
+                backgroundClip: 'text',
+                WebkitBackgroundClip: 'text',
+                WebkitTextFillColor: 'transparent',
+                fontWeight: 700,
+                mb: 3,
+              }}
+            >
+              Summary of {reviewCount} comments
+            </Typography>
+            {summaryLoading && (
+              <Box sx={{ display: 'flex', justifyContent: 'center', py: 4 }}>
+                <CircularProgress 
+                  sx={{
+                    color: '#667eea',
+                    '& .MuiCircularProgress-circle': {
+                      strokeLinecap: 'round',
+                    },
+                  }}
+                  size={40}
+                  thickness={4}
+                />
+              </Box>
+            )}
             <TextField 
               multiline
               variant="outlined" 
               InputProps={{
                 readOnly: true,
+                sx: {
+                  backgroundColor: 'rgba(255, 255, 255, 0.8)',
+                  borderRadius: '16px',
+                  '& .MuiOutlinedInput-notchedOutline': {
+                    border: 'none',
+                  },
+                  fontSize: '1rem',
+                  lineHeight: 1.6,
+                }
               }}
-              rows={isMobile ? 5 : 12} 
+              rows={isMobile ? 6 : 12} 
               fullWidth 
               value={summary || ''}
+              placeholder="Analysis summary will appear here..."
+              sx={{
+                '& .MuiInputBase-input': {
+                  color: '#2d3748',
+                  fontFamily: '"Inter", sans-serif',
+                }
+              }}
             />
           </Paper>
         </Grid>
         <Grid item xs={12} md={6}>
-          <Paper sx={{ p: 2, borderColor: 'black', border: 0.3 }}>
-            <Typography variant="h5" gutterBottom>Top 5 recommendations</Typography>
-            {summaryLoading && <CircularProgress color="inherit"/>}
+          <Paper 
+            elevation={0}
+            sx={{ 
+              p: 4, 
+              borderRadius: '20px',
+              background: 'linear-gradient(135deg, rgba(255, 255, 255, 0.9) 0%, rgba(255, 255, 255, 0.7) 100%)',
+              backdropFilter: 'blur(10px)',
+              border: '1px solid rgba(255, 255, 255, 0.2)',
+              boxShadow: '0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04)',
+              transition: 'all 0.3s ease',
+              '&:hover': {
+                transform: 'translateY(-4px)',
+                boxShadow: '0 25px 30px -5px rgba(0, 0, 0, 0.15), 0 15px 15px -5px rgba(0, 0, 0, 0.06)',
+              }
+            }}
+          >
+            <Typography 
+              variant="h5" 
+              gutterBottom
+              sx={{
+                background: 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)',
+                backgroundClip: 'text',
+                WebkitBackgroundClip: 'text',
+                WebkitTextFillColor: 'transparent',
+                fontWeight: 700,
+                mb: 3,
+              }}
+            >
+              Top 5 recommendations
+            </Typography>
+            {summaryLoading && (
+              <Box sx={{ display: 'flex', justifyContent: 'center', py: 4 }}>
+                <CircularProgress 
+                  sx={{
+                    color: '#667eea',
+                    '& .MuiCircularProgress-circle': {
+                      strokeLinecap: 'round',
+                    },
+                  }}
+                  size={40}
+                  thickness={4}
+                />
+              </Box>
+            )}
             <TextField 
               multiline
               variant="outlined" 
               InputProps={{
                 readOnly: true,
+                sx: {
+                  backgroundColor: 'rgba(255, 255, 255, 0.8)',
+                  borderRadius: '16px',
+                  '& .MuiOutlinedInput-notchedOutline': {
+                    border: 'none',
+                  },
+                  fontSize: '1rem',
+                  lineHeight: 1.6,
+                }
               }}
-              rows={isMobile ? 5 : 12} 
+              rows={isMobile ? 6 : 12} 
               fullWidth 
               value={recommendations || ''}
+              placeholder="Recommendations will appear here..."
+              sx={{
+                '& .MuiInputBase-input': {
+                  color: '#2d3748',
+                  fontFamily: '"Inter", sans-serif',
+                }
+              }}
             />
           </Paper>
         </Grid>
       </Grid>
-      <Box sx={{ display: 'flex', mb: 6, justifyContent: 'center' }}>
+      <Box sx={{ 
+        display: 'flex', 
+        mb: 6, 
+        justifyContent: 'center',
+        gap: 3,
+        flexDirection: isMobile ? 'column' : 'row',
+      }}>
         <Button 
           variant="contained" 
           disabled={!summary || !jwtToken || isDownloading}
           onClick={() => handleDownloadClick(jwtToken, reviewDate, eventName)}
           sx={{
-            width: isMobile ? '100%' : '30%', 
-            p: 2,
-            m: 0.5,
-            color: summary ? 'white' : '#1d2636', 
-            backgroundColor: summary ? '#1d2636' : 'white',
+            width: isMobile ? '100%' : 'auto', 
+            minWidth: '200px',
+            p: 3,
+            borderRadius: '16px',
+            background: summary 
+              ? 'linear-gradient(135deg, #4facfe 0%, #00f2fe 100%)' 
+              : 'rgba(255, 255, 255, 0.7)',
+            color: summary ? 'white' : '#718096',
+            fontSize: '1rem',
+            fontWeight: 600,
+            boxShadow: summary 
+              ? '0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05)'
+              : '0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06)',
+            transition: 'all 0.3s ease',
             '&:hover': {
-              backgroundColor: '#1d2636'}
+              transform: summary ? 'translateY(-2px)' : 'none',
+              background: summary 
+                ? 'linear-gradient(135deg, #3498db 0%, #2ecc71 100%)'
+                : 'rgba(255, 255, 255, 0.7)',
+              boxShadow: summary 
+                ? '0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04)'
+                : '0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06)',
+            },
+            '&:disabled': {
+              background: 'rgba(255, 255, 255, 0.7)',
+              color: '#a0aec0',
+            }
           }}
         >
           Download original responses
         </Button>
-        {isDownloading && <CircularProgress color="inherit"/>}
+        {isDownloading && (
+          <CircularProgress 
+            sx={{
+              color: '#4facfe',
+              alignSelf: 'center',
+            }}
+            size={24}
+          />
+        )}
         <Button 
           variant="contained" 
           disabled={!summary || !jwtToken || isDownloading}
           onClick={handleDigDeeperClick}
           sx={{
-            width: isMobile ? '100%' : '30%', 
-            p: 2,
-            m: 0.5,
-            color: summary ? 'white' : '#1d2636', 
-            backgroundColor: summary ? '#1d2636' : 'white',
+            width: isMobile ? '100%' : 'auto', 
+            minWidth: '200px',
+            p: 3,
+            borderRadius: '16px',
+            background: summary 
+              ? 'linear-gradient(135deg, #f093fb 0%, #f5576c 100%)' 
+              : 'rgba(255, 255, 255, 0.7)',
+            color: summary ? 'white' : '#718096',
+            fontSize: '1rem',
+            fontWeight: 600,
+            boxShadow: summary 
+              ? '0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05)'
+              : '0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06)',
+            transition: 'all 0.3s ease',
             '&:hover': {
-              backgroundColor: '#1d2636'}
+              transform: summary ? 'translateY(-2px)' : 'none',
+              background: summary 
+                ? 'linear-gradient(135deg, #e056fd 0%, #f64f59 100%)'
+                : 'rgba(255, 255, 255, 0.7)',
+              boxShadow: summary 
+                ? '0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04)'
+                : '0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06)',
+            },
+            '&:disabled': {
+              background: 'rgba(255, 255, 255, 0.7)',
+              color: '#a0aec0',
+            }
           }}
         >
           Dig Deeper

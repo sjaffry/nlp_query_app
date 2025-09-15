@@ -15,7 +15,96 @@ Amplify.configure(awsExports);
 const theme = createTheme({
   palette: {
     primary: {
-      main: '#000000',
+      main: '#667eea',
+      light: '#9bb5ff',
+      dark: '#3b49b7',
+      contrastText: '#ffffff',
+    },
+    secondary: {
+      main: '#f093fb',
+      light: '#ff90ff',
+      dark: '#bc62c8',
+      contrastText: '#ffffff',
+    },
+    accent: {
+      main: '#4facfe',
+      light: '#8ae4ff',
+      dark: '#1976cb',
+    },
+    background: {
+      default: 'linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%)',
+      paper: '#ffffff',
+    },
+    text: {
+      primary: '#2d3748',
+      secondary: '#4a5568',
+    },
+  },
+  typography: {
+    fontFamily: '"Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", "Roboto", sans-serif',
+    h4: {
+      fontWeight: 700,
+      letterSpacing: '-0.025em',
+      color: '#2d3748',
+    },
+    h5: {
+      fontWeight: 600,
+      letterSpacing: '-0.01em',
+      color: '#2d3748',
+    },
+  },
+  components: {
+    MuiButton: {
+      styleOverrides: {
+        root: {
+          borderRadius: '12px',
+          textTransform: 'none',
+          fontWeight: 600,
+          padding: '6px 16px',
+          boxShadow: '0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06)',
+          transition: 'all 0.3s ease',
+          '&:hover': {
+            transform: 'translateY(-2px)',
+            boxShadow: '0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05)',
+          },
+        },
+        contained: {
+          background: 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)',
+          '&:hover': {
+            background: 'linear-gradient(135deg, #5a67d8 0%, #6b46c1 100%)',
+          },
+        },
+      },
+    },
+    MuiPaper: {
+      styleOverrides: {
+        root: {
+          borderRadius: '16px',
+          boxShadow: '0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05)',
+          border: '1px solid rgba(255, 255, 255, 0.18)',
+          backdropFilter: 'blur(10px)',
+        },
+      },
+    },
+    MuiTextField: {
+      styleOverrides: {
+        root: {
+          '& .MuiOutlinedInput-root': {
+            borderRadius: '12px',
+            backgroundColor: 'rgba(255, 255, 255, 0.9)',
+            '& fieldset': {
+              borderColor: 'rgba(0, 0, 0, 0.1)',
+            },
+            '&:hover fieldset': {
+              borderColor: '#667eea',
+            },
+            '&.Mui-focused fieldset': {
+              borderColor: '#667eea',
+              borderWidth: '2px',
+            },
+          },
+        },
+      },
     },
   },
 });
@@ -127,33 +216,117 @@ const App = ({ signOut, user }) => {
 
   return (
     <ThemeProvider theme={theme}>
-      <Box sx={{ display: 'flex', bgcolor: 'white', height: '100vh' }}>
+      <Box sx={{ 
+        display: 'flex', 
+        background: 'linear-gradient(135deg, #667eea 0%, #764ba2 50%, #4facfe 100%)', 
+        minHeight: '100vh',
+        position: 'relative',
+      }}>
         {!isMobile && (
-          <Button variant="contained" 
+          <Button 
+            variant="contained" 
             sx={{ 
               position: 'absolute', 
-              top: 2, 
-              right: 2, 
-              backgroundColor: '#1d2636',
+              top: 16, 
+              right: 16, 
+              background: 'linear-gradient(135deg, #2c3e50 0%, #3498db 100%)',
+              borderRadius: '12px',
+              zIndex: 1000,
               '&:hover': {
-                backgroundColor: '#1d2636',
-            }}} onClick={signOut}>
+                background: 'linear-gradient(135deg, #34495e 0%, #2980b9 100%)',
+                transform: 'translateY(-2px)',
+              }
+            }} 
+            onClick={signOut}
+          >
             Logout
           </Button>
         )}
         {isMobile && (
-          <Button sx={{ color: 'white', backgroundColor: '#1d2636'}} onClick={toggleSidebar}> Menu >> </Button>
+          <Button 
+            sx={{ 
+              color: 'white', 
+              background: 'linear-gradient(135deg, #2c3e50 0%, #3498db 100%)',
+              borderRadius: '12px',
+              margin: 1,
+              '&:hover': {
+                background: 'linear-gradient(135deg, #34495e 0%, #2980b9 100%)',
+              }
+            }} 
+            onClick={toggleSidebar}
+          > 
+            Menu &gt;&gt; 
+          </Button>
         )}
         <Sidepanel isOpen={isSidebarOpen} toggleSidebar={toggleSidebar} business_name={business_name} />
-        <Box sx={{ width: '80%', p: 2, overflow: 'auto' }}>
-          <Typography variant="h4" gutterBottom sx={{ mb: 4 }}>Welcome {user.signInUserSession.idToken.payload.given_name}</Typography>
+        <Box sx={{ 
+          width: '80%', 
+          p: 3, 
+          overflow: 'auto',
+          background: 'linear-gradient(135deg, rgba(255, 255, 255, 0.9) 0%, rgba(255, 255, 255, 0.7) 100%)',
+          backdropFilter: 'blur(10px)',
+          borderRadius: '24px',
+          margin: 2,
+          marginLeft: isMobile ? 0 : 2,
+        }}>
+          <Typography 
+            variant="h4" 
+            gutterBottom 
+            sx={{ 
+              mb: 4,
+              background: 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)',
+              backgroundClip: 'text',
+              WebkitBackgroundClip: 'text',
+              WebkitTextFillColor: 'transparent',
+              fontWeight: 700,
+            }}
+          >
+            Welcome {user.signInUserSession.idToken.payload.given_name}
+          </Typography>
           {errorMsg && (
-          <p style={{ color: 'red' }}>{errorMsg}</p>
+            <Box sx={{ 
+              p: 2, 
+              mb: 3, 
+              borderRadius: '12px', 
+              background: 'linear-gradient(135deg, #ff6b6b 0%, #ee5a24 100%)',
+              color: 'white',
+              boxShadow: '0 4px 6px -1px rgba(0, 0, 0, 0.1)',
+            }}>
+              <Typography variant="body1" fontWeight={600}>{errorMsg}</Typography>
+            </Box>
           )}
-          <Typography variant="h5" gutterBottom>Analyze suggestions</Typography>
-          {pageLoading && <CircularProgress color="inherit"/>}
+          <Typography 
+            variant="h5" 
+            gutterBottom 
+            sx={{
+              mb: 3,
+              color: '#2d3748',
+              fontWeight: 600,
+            }}
+          >
+            Analyze suggestions
+          </Typography>
+          {pageLoading && (
+            <Box sx={{ display: 'flex', justifyContent: 'center', py: 4 }}>
+              <CircularProgress 
+                sx={{
+                  color: '#667eea',
+                  '& .MuiCircularProgress-circle': {
+                    strokeLinecap: 'round',
+                  },
+                }}
+                size={48}
+                thickness={4}
+              />
+            </Box>
+          )}
           {externalData && (
-          <Box sx={{ display: 'flex', flexWrap: 'wrap', mb: 6 }}>
+          <Box sx={{ 
+            display: 'flex', 
+            flexWrap: 'wrap', 
+            mb: 6, 
+            gap: 2,
+          }}>
             {externalData["Subfolders"].map((subfolder, index) => {
                 const date = new Date(subfolder.substring(0, 4), subfolder.substring(4, 6) - 1, subfolder.substring(6, 8));
                 const options = { year: 'numeric', month: 'short' };
@@ -167,15 +340,31 @@ const App = ({ signOut, user }) => {
                     return (
                         <Button
                             key={index}
-                            variant="contained"
+                            variant={selectedTile === index ? "contained" : "outlined"}
                             sx={{
-                                width: '30%',
-                                p: 2,
-                                m: 0.5,
-                                backgroundColor: selectedTile === index ? '#1d2636' : 'white',
-                                color: selectedTile === index ? 'white' : '#1d2636',
+                                width: isMobile ? '100%' : 'calc(33.333% - 16px)',
+                                minWidth: '200px',
+                                p: 1.5,
+                                borderRadius: '16px',
+                                background: selectedTile === index 
+                                  ? 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)' 
+                                  : 'rgba(255, 255, 255, 0.9)',
+                                color: selectedTile === index ? 'white' : '#2d3748',
+                                border: selectedTile === index 
+                                  ? 'none' 
+                                  : '2px solid rgba(102, 126, 234, 0.2)',
+                                fontSize: '1.1rem',
+                                fontWeight: 600,
+                                boxShadow: selectedTile === index 
+                                  ? '0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05)'
+                                  : '0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06)',
+                                transition: 'all 0.3s ease',
                                 '&:hover': {
-                                    backgroundColor: selectedTile === index ? '#1d2636' : 'white',
+                                    transform: 'translateY(-4px)',
+                                    boxShadow: '0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04)',
+                                    background: selectedTile === index 
+                                      ? 'linear-gradient(135deg, #5a67d8 0%, #6b46c1 100%)'
+                                      : 'rgba(255, 255, 255, 1)',
                                 },
                             }}
                             onClick={() => handleTileClick(index, subfolder)}

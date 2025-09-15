@@ -15,7 +15,100 @@ Amplify.configure(awsExports);
 const theme = createTheme({
   palette: {
     primary: {
-      main: '#000000',
+      main: '#667eea',
+      light: '#4facfe',
+      dark: '#764ba2',
+    },
+    secondary: {
+      main: '#f093fb',
+      light: '#f5f7fa',
+      dark: '#c471f5',
+    },
+    background: {
+      default: 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)',
+      paper: 'rgba(255, 255, 255, 0.9)',
+    },
+    text: {
+      primary: '#2d3748',
+      secondary: '#4a5568',
+    },
+  },
+  typography: {
+    fontFamily: '"Inter", "Roboto", "Helvetica", "Arial", sans-serif',
+    h4: {
+      fontWeight: 700,
+      fontSize: '2.125rem',
+      lineHeight: 1.235,
+    },
+    h5: {
+      fontWeight: 600,
+      fontSize: '1.5rem',
+      lineHeight: 1.334,
+    },
+    h6: {
+      fontWeight: 600,
+      fontSize: '1.25rem',
+      lineHeight: 1.6,
+    },
+    button: {
+      textTransform: 'none',
+      fontWeight: 600,
+    },
+  },
+  components: {
+    MuiButton: {
+      styleOverrides: {
+        root: {
+          borderRadius: '12px',
+          padding: '12px 24px',
+          fontSize: '1rem',
+          fontWeight: 600,
+          transition: 'all 0.3s ease',
+          '&:hover': {
+            transform: 'translateY(-2px)',
+            boxShadow: '0 8px 25px rgba(0, 0, 0, 0.15)',
+          },
+        },
+        contained: {
+          background: 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)',
+          boxShadow: '0 4px 15px rgba(102, 126, 234, 0.4)',
+          '&:hover': {
+            background: 'linear-gradient(135deg, #5a67d8 0%, #6b46c1 100%)',
+            boxShadow: '0 8px 25px rgba(102, 126, 234, 0.5)',
+          },
+        },
+      },
+    },
+    MuiPaper: {
+      styleOverrides: {
+        root: {
+          borderRadius: '20px',
+          backdropFilter: 'blur(10px)',
+          border: '1px solid rgba(255, 255, 255, 0.2)',
+          boxShadow: '0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04)',
+        },
+      },
+    },
+    MuiTextField: {
+      styleOverrides: {
+        root: {
+          '& .MuiOutlinedInput-root': {
+            borderRadius: '12px',
+            '& fieldset': {
+              borderColor: 'rgba(102, 126, 234, 0.3)',
+            },
+            '&:hover fieldset': {
+              borderColor: '#667eea',
+            },
+            '&.Mui-focused fieldset': {
+              borderColor: '#667eea',
+            },
+          },
+          '& .MuiInputLabel-root.Mui-focused': {
+            color: '#667eea',
+          },
+        },
+      },
     },
   },
 });
@@ -162,52 +255,178 @@ const handleFileUpload = async (event) => {
 
   return (
     <ThemeProvider theme={theme}>
-      <Box sx={{ display: 'flex', bgcolor: 'white', height: '100vh' }}>
+      <Box 
+        sx={{ 
+          display: 'flex', 
+          minHeight: '100vh',
+          background: 'linear-gradient(135deg, #667eea 0%, #764ba2 50%, #4facfe 100%)',
+        }}
+      >
         {!isMobile && (
-          <Button variant="contained" sx={{ position: 'absolute', top: 2, right: 2, backgroundColor: '#1d2636'}} onClick={signOut}>
+          <Button 
+            variant="contained" 
+            sx={{ 
+              position: 'absolute', 
+              top: 16, 
+              right: 16, 
+              zIndex: 1000,
+              background: 'linear-gradient(135deg, #ff6b6b 0%, #ee5a24 100%)',
+              '&:hover': {
+                background: 'linear-gradient(135deg, #e55555 0%, #d63031 100%)',
+              }
+            }} 
+            onClick={signOut}
+          >
             Logout
           </Button>
         )}
         {isMobile && (
-          <Button sx={{ color: 'white', backgroundColor: '#1d2636'}} onClick={toggleSidebar}> Menu >> </Button>
+          <Button 
+            sx={{ 
+              position: 'absolute',
+              top: 16,
+              left: 16,
+              zIndex: 1000,
+              background: 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)',
+              color: 'white',
+              borderRadius: '12px',
+              '&:hover': {
+                background: 'linear-gradient(135deg, #5a67d8 0%, #6b46c1 100%)',
+              }
+            }} 
+            onClick={toggleSidebar}
+          > 
+            Menu &gt;&gt; 
+          </Button>
         )}
         <Sidepanel isOpen={isSidebarOpen} toggleSidebar={toggleSidebar} business_name={business_name} />
-        <Box sx={{ width: '80%', p: 2, overflow: 'auto' }}>
-          <Typography variant="h4" gutterBottom sx={{ mb: 4 }}>Welcome {user.signInUserSession.idToken.payload.given_name}</Typography>
-          {errorMsg && (
-          <p style={{ color: 'red' }}>{errorMsg}</p>
-          )}
-          <Typography variant="h5" gutterBottom>Analyze reviews ad-hoc</Typography>
-          <Box sx={{ display: 'flex', mb: 3 }}>
-            <Button
-              variant="contained"
-              component="label"
-              sx={{ width: isMobile ? '50%' : '30%', 
-                  p: 2, mr: 2, 
-                  color: 'white', 
-                  backgroundColor: '#1d2636',
-                  '&:hover': {
-                    backgroundColor: '#1d2636',
-                }}}
+        <Box 
+          sx={{ 
+            flexGrow: 1,
+            p: 4,
+            pt: isMobile ? 8 : 4,
+            overflow: 'auto',
+            display: 'flex',
+            flexDirection: 'column',
+            alignItems: 'center',
+            gap: 4,
+          }}
+        >
+          <Box
+            sx={{
+              width: '100%',
+              maxWidth: '1000px',
+              p: 4,
+              background: 'linear-gradient(135deg, rgba(255, 255, 255, 0.9) 0%, rgba(255, 255, 255, 0.7) 100%)',
+              backdropFilter: 'blur(10px)',
+              border: '1px solid rgba(255, 255, 255, 0.2)',
+              borderRadius: '20px',
+              boxShadow: '0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04)',
+            }}
+          >
+            <Typography 
+              variant="h4" 
+              gutterBottom 
+              sx={{ 
+                mb: 4,
+                fontWeight: 700,
+                textAlign: 'center',
+                background: 'linear-gradient(135deg, #667eea 0%, #764ba2 50%, #4facfe 100%)',
+                backgroundClip: 'text',
+                WebkitBackgroundClip: 'text',
+                color: 'transparent',
+              }}
             >
-              Upload File
-              <input
-                type="file"
-                hidden
-                onChange={handleFileUpload}
-              />
-            </Button>
-              {showSpinner && <CircularProgress color="inherit"/>}
-              {showFilename && <Typography variant="subtitle1">{file.name}</Typography>}
+              Welcome {user.signInUserSession.idToken.payload.given_name}
+            </Typography>
+            
+            {errorMsg && (
+              <Box
+                sx={{
+                  p: 2,
+                  mb: 3,
+                  background: 'linear-gradient(135deg, rgba(255, 107, 107, 0.1) 0%, rgba(238, 90, 36, 0.1) 100%)',
+                  border: '1px solid rgba(255, 107, 107, 0.3)',
+                  borderRadius: '12px',
+                  color: '#e53e3e',
+                  textAlign: 'center',
+                }}
+              >
+                {errorMsg}
+              </Box>
+            )}
+            
+            <Typography 
+              variant="h5" 
+              gutterBottom
+              sx={{ 
+                mb: 3,
+                fontWeight: 600,
+                color: '#2d3748',
+                textAlign: 'center',
+              }}
+            >
+              Analyze Reviews Ad-hoc
+            </Typography>
+            
+            <Box sx={{ display: 'flex', mb: 4, justifyContent: 'center', alignItems: 'center', gap: 2 }}>
+              <Button
+                variant="contained"
+                component="label"
+                sx={{ 
+                  minWidth: '200px',
+                  py: 2,
+                  background: '#3f5caaff',
+                  '&:hover': {
+                    background: '#1e40af',
+                  }
+                }}
+              >
+                Upload File
+                <input
+                  type="file"
+                  hidden
+                  onChange={handleFileUpload}
+                />
+              </Button>
+              {showSpinner && (
+                <CircularProgress 
+                  sx={{
+                    color: '#667eea',
+                    '& .MuiCircularProgress-circle': {
+                      strokeLinecap: 'round',
+                    },
+                  }}
+                  size={32}
+                  thickness={4}
+                />
+              )}
+              {showFilename && (
+                <Box
+                  sx={{
+                    px: 3,
+                    py: 1,
+                    background: 'linear-gradient(135deg, rgba(79, 172, 254, 0.1) 0%, rgba(0, 242, 254, 0.1) 100%)',
+                    border: '1px solid rgba(79, 172, 254, 0.3)',
+                    borderRadius: '12px',
+                    color: '#4facfe',
+                    fontWeight: 600,
+                  }}
+                >
+                  {file.name}
+                </Box>
+              )}
+            </Box>
+            
+            <Dashboard
+              summaryLoading={summaryLoading}
+              summary={summary}
+              recommendations={recommendations}
+              reviewDate={reviewDate}
+              jwtToken=''
+              eventName=''
+            />
           </Box>
-          <Dashboard
-            summaryLoading={summaryLoading}
-            summary={summary}
-            recommendations={recommendations}
-            reviewDate={reviewDate}
-            jwtToken=''
-            eventName=''
-          />
         </Box>
       </Box>
     </ThemeProvider>
@@ -215,4 +434,3 @@ const handleFileUpload = async (event) => {
 }
 
 export default withAuthenticator(Ad_hoc_summary);
-
