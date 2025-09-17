@@ -5,7 +5,8 @@ import { withAuthenticator } from '@aws-amplify/ui-react';
 import '@aws-amplify/ui-react/styles.css';
 import awsExports from './aws-exports';
 import { ThemeProvider, createTheme } from '@mui/material/styles';
-import { List, ListItem, ListItemIcon, Box, Paper, TextField, Typography, Button, CircularProgress, useMediaQuery, useTheme } from '@mui/material';
+import { List, ListItem, ListItemIcon, Box, Paper, TextField, Typography, Button, CircularProgress, useMediaQuery, useTheme, IconButton } from '@mui/material';
+import MenuIcon from '@mui/icons-material/Menu';
 import { Link } from "react-router-dom";
 import Dashboard from './components/Dashboard';
 import Sidepanel from './components/Sidepanel';
@@ -279,20 +280,33 @@ const handleTileClick1 = async (index, eventName) => {
           </>
         )}
         {isMobile && (
-          <Button 
+          <IconButton 
             sx={{ 
-              color: 'white', 
-              background: 'linear-gradient(135deg, #2c3e50 0%, #3498db 100%)',
+              position: 'absolute',
+              top: 16,
+              left: 4,
+              zIndex: 1000,
+              background: 'linear-gradient(135deg, rgba(255, 255, 255, 0.9) 0%, rgba(255, 255, 255, 0.7) 100%)',
+              backdropFilter: 'blur(10px)',
+              border: '1px solid rgba(102, 126, 234, 0.2)',
               borderRadius: '12px',
-              margin: 1,
+              width: 48,
+              height: 48,
+              boxShadow: '0 8px 16px -4px rgba(0, 0, 0, 0.1)',
+              transition: 'all 0.3s ease',
               '&:hover': {
-                background: 'linear-gradient(135deg, #34495e 0%, #2980b9 100%)',
+                background: 'linear-gradient(135deg, rgba(255, 255, 255, 1) 0%, rgba(255, 255, 255, 0.9) 100%)',
+                transform: 'translateY(-2px)',
+                boxShadow: '0 12px 20px -4px rgba(0, 0, 0, 0.15)',
               }
             }} 
             onClick={toggleSidebar}
-          > 
-            Menu &gt;&gt; 
-          </Button>
+          >
+            <MenuIcon sx={{ 
+              color: '#667eea',
+              fontSize: '1.5rem',
+            }} />
+          </IconButton>
         )}
         <Sidepanel isOpen={isSidebarOpen} toggleSidebar={toggleSidebar} business_name={business_name} />
         <Box sx={{ 
@@ -303,7 +317,8 @@ const handleTileClick1 = async (index, eventName) => {
           backdropFilter: 'blur(10px)',
           borderRadius: '24px',
           margin: 2,
-          marginLeft: isMobile ? 0 : 2,
+          marginLeft: isMobile ? 'auto' : 2,
+          marginRight: isMobile ? 2 : 'auto',
         }}>
           <Typography 
             variant="h4" 

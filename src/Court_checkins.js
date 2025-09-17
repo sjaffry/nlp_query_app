@@ -6,8 +6,9 @@ import '@aws-amplify/ui-react/styles.css';
 import awsExports from './aws-exports';
 import { ThemeProvider, createTheme } from '@mui/material/styles';
 import {
-  CircularProgress, Box, Button, Grid, Paper, Typography, Table, TableBody, TableCell, TableContainer, TableHead, TableRow, useMediaQuery, useTheme
+  CircularProgress, Box, Button, Grid, Paper, Typography, Table, TableBody, TableCell, TableContainer, TableHead, TableRow, useMediaQuery, useTheme, IconButton
 } from '@mui/material';
+import MenuIcon from '@mui/icons-material/Menu';
 import { Link } from "react-router-dom";
 import Dashboard from './components/Dashboard';
 import Sidepanel from './components/Sidepanel';
@@ -203,23 +204,33 @@ const Court_checkins = ({ signOut, user }) => {
           </Button>
         )}
         {isMobile && (
-          <Button 
+          <IconButton 
             sx={{ 
               position: 'absolute',
               top: 16,
-              left: 16,
+              left: 4,
               zIndex: 1000,
-              background: 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)',
-              color: 'white',
+              background: 'linear-gradient(135deg, rgba(255, 255, 255, 0.9) 0%, rgba(255, 255, 255, 0.7) 100%)',
+              backdropFilter: 'blur(10px)',
+              border: '1px solid rgba(102, 126, 234, 0.2)',
               borderRadius: '12px',
+              width: 48,
+              height: 48,
+              boxShadow: '0 8px 16px -4px rgba(0, 0, 0, 0.1)',
+              transition: 'all 0.3s ease',
               '&:hover': {
-                background: 'linear-gradient(135deg, #5a67d8 0%, #6b46c1 100%)',
+                background: 'linear-gradient(135deg, rgba(255, 255, 255, 1) 0%, rgba(255, 255, 255, 0.9) 100%)',
+                transform: 'translateY(-2px)',
+                boxShadow: '0 12px 20px -4px rgba(0, 0, 0, 0.15)',
               }
             }} 
             onClick={toggleSidebar}
-          > 
-            Menu &gt;&gt; 
-          </Button>
+          >
+            <MenuIcon sx={{ 
+              color: '#667eea',
+              fontSize: '1.5rem',
+            }} />
+          </IconButton>
         )}
         <Sidepanel isOpen={isSidebarOpen} toggleSidebar={toggleSidebar} business_name={business_name} />
         <Box 
@@ -230,8 +241,9 @@ const Court_checkins = ({ signOut, user }) => {
             overflow: 'auto',
             display: 'flex',
             flexDirection: 'column',
-            alignItems: 'center',
+            alignItems: isMobile ? 'flex-end' : 'center',
             gap: 4,
+            pr: isMobile ? 6 : 4,
           }}
         >
           <Box
@@ -497,4 +509,3 @@ const Court_checkins = ({ signOut, user }) => {
 }
 
 export default withAuthenticator(Court_checkins);
-
