@@ -115,7 +115,7 @@ const Conversational_qna = ({ signOut, user }) => {
       setSubmittedQuery(query);
 
       try {
-        const response = await axios.get('https://wntcdy5cm6.execute-api.us-west-2.amazonaws.com/Prod', {
+        const response = await axios.get('https://yyea5arxea.execute-api.us-west-2.amazonaws.com/Prod', {
             params: {
               query: query
             },
