@@ -123,7 +123,7 @@ const Events_summary = ({ signOut, user }) => {
   useEffect(() => {
     const fetchInitialData = async () => {
       try {
-        const res = await axios.get('https://98b0lvoylk.execute-api.us-west-2.amazonaws.com/Prod', {
+        const res = await axios.get('https://xd65osve7l.execute-api.us-west-2.amazonaws.com/Prod', {
           params: {
             get_food: 'True',
             keep_warm: 'false'
@@ -171,7 +171,7 @@ const handleTileClick1 = async (index, dishName) => {
   setPageLoading(true);
 
   try {
-    const res = await axios.get('https://cd2axx5t6d.execute-api.us-west-2.amazonaws.com/Prod', {
+    const res = await axios.get('https://u1z1f2m7z4.execute-api.us-west-2.amazonaws.com/Prod', {
       params: {
         dish_name: dishName,
         keep_warm: "false"
