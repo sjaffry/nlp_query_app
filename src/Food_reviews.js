@@ -199,7 +199,7 @@ const handleTileClick1 = async (index, dishName) => {
     setReviewDate(asAtDate);
 
     // Call LLM Summary API
-    const url1 = 'https://w6puj8akse.execute-api.us-west-2.amazonaws.com/Prod';
+    const url1 = 'https://foy4lujjik.execute-api.us-west-2.amazonaws.com/Prod';
 
     axios.get(url1, {
       params: {
