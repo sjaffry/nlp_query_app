@@ -39,8 +39,9 @@ def list_subfolders(prefix):
     return subfolders
 
 def lambda_handler(event, context):
-    get_events = event["queryStringParameters"]['get_events']
-    keep_warm = event["queryStringParameters"]['keep_warm']
+    get_events = event.get("queryStringParameters", {}).get('get_events', 'False')
+    get_food = event.get("queryStringParameters", {}).get('get_food', 'False')
+    keep_warm = event.get("queryStringParameters", {}).get('keep_warm', 'false')
     token = event['headers']['Authorization']
     decoded = decode_jwt(token)
     # Since a user could also be in a tennis-admin group, we want to filter that out
@@ -55,6 +56,8 @@ def lambda_handler(event, context):
 
     if get_events == "True":
         prefix = f'transcribe-output/{business_name}/events/'
+    elif get_food == "True":
+        prefix = f'transcribe-output/{business_name}/food/'
     else:
         prefix = f'transcribe-output/{business_name}/'
 

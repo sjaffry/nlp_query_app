@@ -51,18 +51,26 @@ def lambda_handler(event, context):
     filtered_values = [value for value in decoded['cognito:groups'] if value != 'tennis-admin']
     business_name = filtered_values[0] if filtered_values else None
 
-    event_name = event["queryStringParameters"]['event_name']
+    event_name = event.get("queryStringParameters", {}).get('event_name', 'False')
+    dish_name = event.get("queryStringParameters", {}).get('dish_name', 'False')
     keep_warm = event["queryStringParameters"]['keep_warm']
     
     if keep_warm == "true":
         return {'body': json.dumps('stay warm!')}
     
     # Now we list all the subfolders for the business name
-    prefix = f'transcribe-output/{business_name}/events/{event_name}/'
+    if dish_name != 'False':
+        prefix = f'transcribe-output/{business_name}/food/{dish_name}/'
+    elif event_name != 'False':
+        prefix = f'transcribe-output/{business_name}/events/{event_name}/'
+    else:
+        raise ValueError('Either event_name or dish_name must be provided')
+    
     subfolders = list_subfolders(bucket_name, prefix)
     result = {
         "Business name": business_name,
         "Event name": event_name,
+        "Dish name": dish_name,
         "Subfolders": subfolders
         }
         
