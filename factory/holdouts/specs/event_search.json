@@ -1,0 +1,40 @@
+{
+  "feature_slug": "event_search",
+  "spec_path": "docs/designs/event_search.md",
+  "title": "Recent Events Default View & Client-Side Event Search",
+  "cuj_count": 4,
+  "cujs": [
+    {
+      "id": "CUJ-1",
+      "number": 1,
+      "title": "Viewing Most Recent Events on Initial Page Load",
+      "given": "A business administrator belongs to Cognito group `acme-tennis`, which has 500 event records in DynamoDB (480 with S3 feedback folders under `transcribe-output/acme-tennis/events/`, 20 newly created with no S3 feedback yet, and 50 legacy S3 folders lacking a `created_at` attribute in DynamoDB).",
+      "when": "The administrator navigates to `/Events_summary`.",
+      "then": "`Events_summary.js` fetches S3 event folders and DynamoDB event metadata in parallel, excludes the 20 events that have no S3 feedback folder, sorts the 430 timestamped S3 events by `created_at` descending followed by the 50 legacy S3 events alphabetically by `event_name`, and renders exactly 5 event buttons corresponding to the 5 most recently created events with feedback, displaying each event's `friendly_name`."
+    },
+    {
+      "id": "CUJ-2",
+      "number": 2,
+      "title": "Searching for a Historical Event with Fuzzy Matching",
+      "given": "The administrator is on `/Events_summary` with 480 events loaded in memory and wants to inspect feedback for `\"Winter Classic 2024\"` (S3 folder `\"winterclassic2024\"`), which is not among the 5 most recent events.",
+      "when": "The administrator types `\"wintr clasic\"` or `\"winter 2024\"` into the event search text field.",
+      "then": "The client-side fuzzy matcher scores all 480 events against both `friendly_name` and `event_name`, renders at most 5 matching event buttons ordered by match score (then recency), displays a match count indicator if more than 5 events matched, and allows the administrator to click `\"Winter Classic 2024\"` to load its `YYYYMM` date folders and LLM feedback summary using `event_name = \"winterclassic2024\"`."
+    },
+    {
+      "id": "CUJ-3",
+      "number": 3,
+      "title": "Preserving Active Event Selection When Clearing Search",
+      "given": "The administrator searched for `\"Winter Classic 2024\"` (an older event outside the top 5 most recent), clicked its button so its `YYYYMM` date folders and LLM summary are displayed on screen, and `\"Winter Classic 2024\"` is the currently active `eventName`.",
+      "when": "The administrator clears the search input (or clicks the clear button) to return to the default recent events view.",
+      "then": "The button list displays the 5 most recent events plus the pinned `\"Winter Classic 2024\"` button highlighted as selected (`eventName === \"winterclassic2024\"`), and the loaded date folders and LLM summary for `\"Winter Classic 2024\"` remain intact until another event button is clicked."
+    },
+    {
+      "id": "CUJ-4",
+      "number": 4,
+      "title": "Toggling Active Event Status Without Corrupting Recency Order",
+      "given": "An administrator on `/Create_event` has a legacy event `\"Spring Open 2023\"` (which has no `created_at` attribute in DynamoDB and is currently `active = 'Y'`) and activates `\"Autumn Invitational 2026\"` (`active = 'Y'`).",
+      "when": "`Create_event.js` sends the `PUT` request to `saveEvent.py` with `active = 'Y'`.",
+      "then": "`saveEvent.py` updates `\"Spring Open 2023\"` to `active = 'N'` and `\"Autumn Invitational 2026\"` to `active = 'Y'` using a targeted `SET active = :act` update without adding or modifying `created_at` on `\"Spring Open 2023\"`, so `\"Spring Open 2023\"` does not jump into the 5 most recent events on `/Events_summary`."
+    }
+  ]
+}

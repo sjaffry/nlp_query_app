@@ -1,9 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import axios from 'axios';
-import { Amplify } from 'aws-amplify';
-import { withAuthenticator } from '@aws-amplify/ui-react';
-import '@aws-amplify/ui-react/styles.css';
-import awsExports from './aws-exports';
+import withAuth from './withAuth';
 import { ThemeProvider, createTheme } from '@mui/material/styles';
 import {
   CircularProgress, Box, Button, Grid, Paper, Typography, Table, TableBody, TableCell, TableContainer, TableHead, TableRow, useMediaQuery, useTheme, IconButton
@@ -12,7 +9,6 @@ import MenuIcon from '@mui/icons-material/Menu';
 import { Link } from "react-router-dom";
 import Dashboard from './components/Dashboard';
 import Sidepanel from './components/Sidepanel';
-Amplify.configure(awsExports);
 
 
 const theme = createTheme({
@@ -508,4 +504,4 @@ const Court_checkins = ({ signOut, user }) => {
   );
 }
 
-export default withAuthenticator(Court_checkins);
+export default withAuth(Court_checkins);

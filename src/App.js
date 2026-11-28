@@ -1,16 +1,12 @@
 import React, { useState, useEffect } from 'react';
 import axios from 'axios';
-import { Amplify } from 'aws-amplify';
-import { withAuthenticator } from '@aws-amplify/ui-react';
-import '@aws-amplify/ui-react/styles.css';
-import awsExports from './aws-exports';
+import withAuth from './withAuth';
 import { ThemeProvider, createTheme } from '@mui/material/styles';
 import { List, ListItem, ListItemIcon, Box, Paper, TextField, Typography, Button, CircularProgress, useMediaQuery, useTheme, IconButton } from '@mui/material';
 import MenuIcon from '@mui/icons-material/Menu';
 import { Link } from "react-router-dom";
 import Dashboard from './components/Dashboard';
 import Sidepanel from './components/Sidepanel';
-Amplify.configure(awsExports);
 
 
 const theme = createTheme({
@@ -409,4 +405,4 @@ const App = ({ signOut, user }) => {
   );
 }
 
-export default withAuthenticator(App);
+export default withAuth(App);

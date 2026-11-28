@@ -1,5 +1,7 @@
 import React from 'react';
 import ReactDOM from 'react-dom/client';
+import { Amplify } from 'aws-amplify';
+import awsExports from './aws-exports';
 import './index.css';
 import App from './App';
 import Ad_hoc_summary from './Ad_hoc_summary';
@@ -10,6 +12,8 @@ import Conversational_qna from './Conversational_qna';
 import Court_checkins from './Court_checkins';
 import reportWebVitals from './reportWebVitals';
 import { BrowserRouter as Router, Route, Routes } from "react-router-dom";
+
+Amplify.configure(awsExports);
 
 const root = ReactDOM.createRoot(document.getElementById('root'));
 root.render(
